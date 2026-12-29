@@ -4,140 +4,990 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eduardo Palacio Yanguas | Executive Portfolio</title>
+  <meta name="description" content="Portafolio ejecutivo de Eduardo Palacio Yanguas — Dirección Estratégica, Gobierno Corporativo, Finanzas y Propiedad Horizontal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
-      --surface: #f8f9fa;
-      --text: #111827;
-      --muted: #4b5563;
-      --border: #e5e7eb;
-      --accent: #0f172a;
+      --bg-soft: #f9f8f6;
+      --ink: #0b0b0c;
+      --ink-secondary: #4a4a50;
+      --ink-muted: #76767e;
+      --line: #e6e3dc;
+      --line-dark: #141416;
+      --gold: #9a7b3e;
+      --gold-soft: #c5aa6d;
+      --max-w: 1200px;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Barra de lectura superior */
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--ink), var(--gold));
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* Header */
     header {
-      border-bottom: 1px solid var(--border);
-      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      position: relative;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid var(--gold);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .brand:hover .brand-mark {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 500;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-secondary);
+      position: relative;
+      padding: 0.2rem 0;
+      transition: color 0.25s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0%;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--ink);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.75rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Estructura */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 6.5rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1, h2 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    h1 {
+      font-size: clamp(3.1rem, 6.8vw, 5.5rem);
+      line-height: 1.02;
+      margin-bottom: 1.4rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--gold);
+    }
+
+    h2 {
+      font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+      line-height: 1.08;
+      margin-bottom: 1.1rem;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.45rem;
+    }
+
+    .lead {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--ink-secondary);
+      max-width: 64ch;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 6.5rem 0 5.5rem;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 4rem;
+      align-items: end;
+      position: relative;
+    }
+
+    .hero-statement {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-style: italic;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.4rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.95rem 1.8rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      border: 1px solid var(--ink);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--line-dark);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* Panel lateral del Hero */
+    .hero-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--ink);
+      padding: 2.25rem;
+      position: relative;
+    }
+
+    .hero-card .metric-big {
+      font-family: var(--font-serif);
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--ink);
+      margin: 0.5rem 0 0.25rem;
+    }
+
+    .hero-card .metric-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .hero-card li {
+      padding: 0.65rem 0;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 0.65rem;
+      align-items: baseline;
+    }
+
+    .hero-card li::before {
+      content: "—";
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Banda de KPIs */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 4rem;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+    }
+
+    .stat {
+      padding: 2.2rem 1.8rem;
+      border-right: 1px solid var(--line);
+      transition: background 0.3s ease;
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat:hover {
+      background: #ffffff;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+    }
+
+    .stat span {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    /* Tarjetas editoriales */
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 2.1rem 1.85rem;
+      position: relative;
+      transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.35s ease;
+    }
+
+    .card:hover {
+      border-color: var(--gold-soft);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px -24px rgba(11, 11, 12, 0.14);
+    }
+
+    .card:hover::before {
+      width: 100%;
+    }
+
+    .card-num {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 1rem;
+      line-height: 1;
+    }
+
+    .card-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.9rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      font-weight: 300;
+    }
+
+    /* Pilares */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem 2rem;
+    }
+
+    .pillar {
+      border-top: 1px solid var(--ink);
+      padding-top: 1rem;
+    }
+
+    .pillar strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .pillar span {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      font-weight: 300;
+    }
+
+    /* Línea de tiempo */
+    .timeline {
+      margin-top: 3rem;
+      border-top: 1px solid var(--ink);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 2.5rem;
+      padding: 2.4rem 0;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.25s ease;
+    }
+
+    .timeline-period {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+
+    .timeline-role {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-item p:last-child {
+      color: var(--ink-secondary);
+      font-weight: 300;
+      max-width: 68ch;
+    }
+
+    /* Cita editorial */
+    .quote-block {
+      margin-top: 4rem;
+      padding: 3.5rem 3rem;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      text-align: center;
+    }
+
+    .quote-block::before {
+      content: "“";
+      font-family: var(--font-serif);
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.35;
+      line-height: 0.6;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .quote-block blockquote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.28;
+      color: var(--ink);
+      max-width: 34ch;
+      margin: 0 auto 1.25rem;
+    }
+
+    .quote-block p {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Contacto */
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: end;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+      border-left: 1px solid var(--line);
+      padding-left: 2.5rem;
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-item strong,
+    .contact-item a {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--ink);
+      transition: color 0.2s ease;
+    }
+
+    .contact-item a:hover {
+      color: var(--gold);
+    }
+
+    /* Footer */
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2.75rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--line);
     }
-    nav a {
-      margin-left: 1.25rem;
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.95rem;
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero, .contact-panel { grid-template-columns: 1fr; gap: 2.75rem; }
+      .contact-grid { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 2rem; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-5 { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: none; }
+      .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
     }
-    main { max-width: 1080px; margin: 0 auto; padding: 3rem 1.5rem; }
-    section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
-    .card { border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; background: var(--surface); }
+
+    @media (max-width: 760px) {
+      .menu-toggle { display: inline-block; }
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--line);
+        gap: 1rem;
+      }
+      nav.open { display: flex; }
+      .nav-wrap { flex-wrap: wrap; padding: 1rem 1.25rem; }
+      main { padding: 0 1.25rem; }
+      section { padding: 4.5rem 0; }
+      .grid-2, .grid-3, .grid-5, .pillars, .stats, .contact-grid { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--line); }
+      .stat:last-child { border-bottom: none; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .quote-block { padding: 2.5rem 1.5rem; }
+    }
   </style>
 </head>
 <body>
+  <div class="scroll-bar" id="scrollBar"></div>
+
   <header>
-    <a href="#top"><strong>EPY</strong> · Eduardo Palacio Yanguas — Executive Portfolio</a>
-    <nav>
-      <a href="#perfil">Perfil</a>
-      <a href="#expertise">Expertise</a>
-      <a href="#trayectoria">Trayectoria</a>
-      <a href="#reconocimientos">Reconocimientos</a>
-      <a href="#formacion">Formación</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
+    <div class="nav-wrap">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark">EPY</span>
+        <span class="brand-text">
+          <strong>Eduardo Palacio Yanguas</strong>
+          <span>Executive Portfolio</span>
+        </span>
+      </a>
+      <button class="menu-toggle" aria-label="Abrir menú" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+      <nav>
+        <a href="#perfil">Perfil</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#reconocimientos">Reconocimientos</a>
+        <a href="#formacion">Formación</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
   </header>
 
-  <main id="top">
-    <section id="perfil">
-      <p>Administrador de Empresas · Ejecutivo C-Level</p>
-      <h1>Eduardo Palacio Yanguas</h1>
-      <p><strong>Dirección con criterio. Gestión con estructura. Visión de largo plazo.</strong></p>
-      <p>Ejecutivo empresarial con más de dos décadas de experiencia en dirección administrativa, fortalecimiento financiero, gobierno corporativo, gestión de riesgos y administración de propiedad horizontal.</p>
-      <ul>
-        <li>20+ años de experiencia profesional</li>
-        <li>2014 — Inicio de la dirección de Palacio Prada</li>
-        <li>4.º Lugar nacional · Premios MB de PH · 2025</li>
-        <li>2× Semifinalista Premios Diamante de PH</li>
-      </ul>
+  <main id="inicio">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Administrador de Empresas · Ejecutivo C-Level</p>
+        <h1>Eduardo<br />Palacio <em>Yanguas</em></h1>
+        <p class="hero-statement">Dirección con criterio. Gestión con estructura. Visión de largo plazo.</p>
+        <p class="lead">
+          Ejecutivo empresarial con más de dos décadas de experiencia en dirección administrativa,
+          fortalecimiento financiero, gobierno corporativo, gestión de riesgos y administración de
+          propiedad horizontal.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contacto">Conversar estratégicamente ↗</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/eduardo-palacio-yanguas" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <p class="eyebrow" style="margin-bottom:0.5rem;">Executive Profile</p>
+        <div class="metric-big">20+</div>
+        <span class="metric-label">Años de trayectoria</span>
+        <ul>
+          <li>Dirección empresarial y administración ejecutiva.</li>
+          <li>Finanzas, presupuestos e indicadores de gestión.</li>
+          <li>Gobierno corporativo y gestión integral del riesgo.</li>
+          <li>Propiedad horizontal y gestión patrimonial.</li>
+          <li>Transformación digital aplicada a la gestión.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="perfil" class="reveal">
+      <p class="eyebrow">01 · Perfil ejecutivo</p>
       <h2>Experiencia convertida en criterio.</h2>
-      <p>Disciplina · Criterio · Integridad · Visión</p>
-    </section>
+      <p class="lead">
+        Administrador de Empresas orientado a la dirección, estructuración y fortalecimiento de
+        organizaciones. Su enfoque combina lectura financiera, disciplina administrativa, control,
+        liderazgo y capacidad para intervenir situaciones complejas con decisiones claras, medibles
+        y sostenibles.
+      </p>
 
-    <section id="expertise">
-      <p>02 · Expertise — Seis dimensiones de gestión</p>
-      <div class="grid">
-        <article class="card"><h3>01 · Dirección estratégica</h3><p>Planeación, toma de decisiones, liderazgo y reorganización orientada a resultados.</p></article>
-        <article class="card"><h3>02 · Finanzas &amp; control</h3><p>Presupuestos, indicadores, control interno, optimización de recursos y cartera.</p></article>
-        <article class="card"><h3>03 · Gobierno corporativo</h3><p>Gobernanza, transparencia, cumplimiento y gestión integral del riesgo.</p></article>
-        <article class="card"><h3>04 · Propiedad horizontal</h3><p>Administración integral, representación legal, conservación patrimonial y convivencia.</p></article>
-        <article class="card"><h3>05 · Negociación</h3><p>Contratación, proveedores, resolución de conflictos y continuidad operacional.</p></article>
-        <article class="card"><h3>06 · Transformación digital</h3><p>Tecnología, analítica e inteligencia artificial aplicada a procesos administrativos.</p></article>
+      <div class="grid-2">
+        <div>
+          <h3>Una visión integral de la empresa.</h3>
+          <p style="color:var(--ink-secondary); font-weight:300; margin-bottom:1rem;">
+            La experiencia profesional se ha desarrollado articulando estrategia y operación: desde la
+            administración de recursos y equipos hasta la estructuración de procesos, negociación con
+            terceros, control presupuestal, gestión de cartera y fortalecimiento institucional.
+          </p>
+          <p style="color:var(--ink-secondary); font-weight:300;">
+            El resultado es una perspectiva ejecutiva que entiende tanto la decisión estratégica como
+            las consecuencias de llevarla a la operación.
+          </p>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar"><strong>Disciplina</strong><span>Procesos claros, control y seguimiento.</span></div>
+          <div class="pillar"><strong>Criterio</strong><span>Decisiones sustentadas en información.</span></div>
+          <div class="pillar"><strong>Integridad</strong><span>Transparencia como fundamento de gestión.</span></div>
+          <div class="pillar"><strong>Visión</strong><span>Construcción de valor sostenible.</span></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong>20+</strong><span>Años de experiencia profesional</span></div>
+        <div class="stat"><strong>2014</strong><span>Inicio de la dirección de Palacio Prada</span></div>
+        <div class="stat"><strong>4.º</strong><span>Lugar nacional · Premios MB de PH · 2025</span></div>
+        <div class="stat"><strong>2×</strong><span>Semifinalista Premios Diamante de PH</span></div>
       </div>
     </section>
 
-    <section id="trayectoria">
-      <p>03 · Trayectoria — Una carrera en evolución</p>
-      <div class="grid">
-        <article class="card"><span>2014 — Presente</span><h3>Palacio Prada Holdings</h3><p>Gerente General · Consultor Ejecutivo</p></article>
-        <article class="card"><span>2018 — 2026</span><h3>Gestión Integral de Propiedad Horizontal</h3><p>Administrador · Representante Legal</p></article>
-        <article class="card"><span>2011 — 2014</span><h3>Dirección Administrativa y Operativa</h3><p>Director · Coordinador</p></article>
-        <article class="card"><span>2004 — 2011</span><h3>Experiencia administrativa y operativa</h3><p>Asistente · Supervisor de proyectos (Rental Inmobiliaria, Micasa Inmobiliarios, Camposanto Metropolitano, SENA Valle)</p></article>
+    <section id="expertise" class="reveal">
+      <p class="eyebrow">02 · Expertise</p>
+      <h2>Seis dimensiones de gestión.</h2>
+      <p class="lead">
+        Áreas en las que convergen experiencia directiva, conocimiento técnico y capacidad de
+        ejecución para resolver problemas empresariales complejos.
+      </p>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-num">01</span>
+          <h3>Dirección estratégica</h3>
+          <p>Planeación, toma de decisiones, liderazgo y reorganización orientada a resultados.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">02</span>
+          <h3>Finanzas &amp; control</h3>
+          <p>Presupuestos, indicadores, control interno, optimización de recursos y cartera.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">03</span>
+          <h3>Gobierno corporativo</h3>
+          <p>Gobernanza, transparencia, cumplimiento y gestión integral del riesgo.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">04</span>
+          <h3>Propiedad horizontal</h3>
+          <p>Administración integral, representación legal, conservación patrimonial y convivencia.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">05</span>
+          <h3>Negociación</h3>
+          <p>Contratación, proveedores, resolución de conflictos y continuidad operacional.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">06</span>
+          <h3>Transformación digital</h3>
+          <p>Tecnología, analítica e inteligencia artificial aplicada a procesos administrativos.</p>
+        </article>
       </div>
     </section>
 
-    <section id="reconocimientos">
-      <p>04 · Reconocimientos</p>
-      <ul>
-        <li><strong>2025:</strong> 4.º lugar nacional — Premios MB de la Propiedad Horizontal.</li>
-        <li><strong>2023 · 2025:</strong> Semifinalista — Premios Diamante de Administración de Propiedad Horizontal.</li>
-        <li><strong>Sector:</strong> Liderazgo especializado y contenidos técnicos.</li>
-        <li><strong>Futuro:</strong> Gestión con innovación, analítica e IA.</li>
-      </ul>
+    <section id="trayectoria" class="reveal">
+      <p class="eyebrow">03 · Trayectoria</p>
+      <h2>Una carrera en evolución.</h2>
+      <p class="lead">
+        Construida progresivamente desde la operación administrativa hasta posiciones de dirección y
+        representación, ampliando responsabilidades, equipos y complejidad organizacional.
+      </p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-period">2014 — Presente</div>
+          <div>
+            <h3>Palacio Prada Holdings</h3>
+            <p class="timeline-role">Gerente General · Consultor Ejecutivo</p>
+            <p>Dirección integral del grupo empresarial, supervisión administrativa y financiera, fortalecimiento institucional y evolución estratégica del ecosistema Palacio Prada.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">2018 — 2026</div>
+          <div>
+            <h3>Gestión Integral de Propiedad Horizontal</h3>
+            <p class="timeline-role">Administrador · Representante Legal</p>
+            <p>Administración de copropiedades, gestión financiera, presupuestal y patrimonial, representación legal, recuperación de cartera y coordinación de proveedores y contratistas.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">2011 — 2014</div>
+          <div>
+            <h3>Dirección Administrativa y Operativa</h3>
+            <p class="timeline-role">Director · Coordinador</p>
+            <p>Coordinación de equipos, gestión transversal, administración de operaciones y resolución de situaciones administrativas y comunitarias.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">2004 — 2011</div>
+          <div>
+            <h3>Experiencia administrativa y operativa</h3>
+            <p class="timeline-role">Asistente · Supervisor de proyectos</p>
+            <p>Experiencia en Rental Inmobiliaria, Micasa Inmobiliarios, Camposanto Metropolitano y SENA Valle — Centro de la Construcción.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="formacion">
-      <p>05 · Formación</p>
-      <ul>
-        <li>Administración de Empresas — Universidad Santiago de Cali (2013)</li>
-        <li>Connected Leadership — Yale University (2023)</li>
-        <li>Successful Negotiation — University of Michigan (2022)</li>
-        <li>Formación especializada en Propiedad Horizontal (Registro Nacional de Conocimiento)</li>
-        <li>SG-SST — Fundación Unipymes / Ministerio del Trabajo (2023)</li>
-        <li>Analítica &amp; herramientas digitales</li>
-      </ul>
+    <section id="reconocimientos" class="reveal">
+      <p class="eyebrow">04 · Reconocimientos</p>
+      <h2>El reconocimiento llega después del trabajo.</h2>
+      <p class="lead">Distinciones que respaldan una trayectoria de liderazgo, innovación y participación activa en el sector de la propiedad horizontal.</p>
+
+      <div class="grid-2">
+        <article class="card">
+          <span class="card-tag">2025</span>
+          <h3>4.º lugar nacional</h3>
+          <p>Premios MB de la Propiedad Horizontal. Reconocimiento a liderazgo, innovación y gestión.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">2023 · 2025</span>
+          <h3>Premios Diamante</h3>
+          <p>Semifinalista en los Premios Diamante de Administración de Propiedad Horizontal.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Sector</span>
+          <h3>Liderazgo especializado</h3>
+          <p>Participación y producción de contenidos técnicos relacionados con administración y propiedad horizontal.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Futuro</span>
+          <h3>Gestión con innovación</h3>
+          <p>Incorporación progresiva de tecnología, analítica e inteligencia artificial en procesos de gestión.</p>
+        </article>
+      </div>
     </section>
 
-    <section id="ecosistema">
-      <p>06 · Ecosistema — Palacio Prada</p>
-      <ul>
-        <li><strong>Holdings:</strong> Palacio Prada</li>
-        <li><strong>Administración:</strong> Administraciones</li>
-        <li><strong>Asambleas:</strong> Asambleas</li>
-        <li><strong>Documentación:</strong> Transcripciones</li>
-        <li><strong>Experiencias:</strong> Events</li>
-      </ul>
+    <section id="formacion" class="reveal">
+      <p class="eyebrow">05 · Formación</p>
+      <h2>Formación para decidir mejor.</h2>
+      <p class="lead">Formación académica y especializada orientada a administración, liderazgo, negociación, propiedad horizontal y herramientas contemporáneas de gestión.</p>
+
+      <div class="grid-3">
+        <article class="card"><span class="card-tag">Académica</span><h3>Administración de Empresas</h3><p>Universidad Santiago de Cali · 2013.</p></article>
+        <article class="card"><span class="card-tag">Liderazgo</span><h3>Connected Leadership</h3><p>Yale University · 2023.</p></article>
+        <article class="card"><span class="card-tag">Negociación</span><h3>Successful Negotiation</h3><p>University of Michigan · 2022.</p></article>
+        <article class="card"><span class="card-tag">Propiedad Horizontal</span><h3>Formación especializada</h3><p>Registro Nacional de Conocimiento y formación sectorial especializada.</p></article>
+        <article class="card"><span class="card-tag">Gestión</span><h3>SG-SST</h3><p>Fundación Unipymes / Ministerio del Trabajo · 2023.</p></article>
+        <article class="card"><span class="card-tag">Tecnología</span><h3>Analítica &amp; herramientas digitales</h3><p>Actualización en herramientas de análisis, visualización y transformación digital.</p></article>
+      </div>
+
+      <div class="quote-block">
+        <blockquote>El verdadero liderazgo consiste en construir sistemas que funcionen, equipos que crezcan y decisiones que sostengan el futuro.</blockquote>
+        <p>Seriedad en la ejecución · Elegancia en la comunicación · Disciplina en el control · Visión de largo plazo</p>
+      </div>
     </section>
 
-    <section id="contacto">
-      <p>07 · Contacto — Hablemos de lo que viene</p>
-      <p>Cali · Valle del Cauca · Colombia</p>
-      <p>Teléfono: +57 316 365 9004 | Correo: gerentephcali@gmail.com</p>
+    <section id="ecosistema" class="reveal">
+      <p class="eyebrow">06 · Ecosistema</p>
+      <h2>Palacio Prada.</h2>
+      <p class="lead">Un ecosistema empresarial construido alrededor de administración, gestión documental, procesos asamblearios y servicios especializados.</p>
+
+      <div class="grid-5">
+        <article class="card"><span class="card-tag">Holdings</span><h3>Palacio Prada</h3><p>Dirección y visión empresarial.</p></article>
+        <article class="card"><span class="card-tag">Administración</span><h3>Administraciones</h3><p>Gestión integral de propiedad horizontal.</p></article>
+        <article class="card"><span class="card-tag">Asambleas</span><h3>Asambleas</h3><p>Gestión profesional de procesos asamblearios.</p></article>
+        <article class="card"><span class="card-tag">Documentación</span><h3>Transcripciones</h3><p>Gestión documental y actas.</p></article>
+        <article class="card"><span class="card-tag">Experiencias</span><h3>Events</h3><p>Conceptos y experiencias corporativas.</p></article>
+      </div>
+    </section>
+
+    <section id="contacto" class="reveal" style="border-bottom:none;">
+      <div class="contact-panel">
+        <div>
+          <p class="eyebrow">07 · Contacto</p>
+          <h2>Hablemos de lo que viene.</h2>
+          <p class="lead">Disponible para conversaciones profesionales, proyectos estratégicos, consultoría y oportunidades de liderazgo ejecutivo.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:gerentephcali@gmail.com">Enviar correo ↗</a>
+            <a class="btn btn-outline" href="https://wa.me/573163659004" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span>Ubicación profesional</span>
+            <strong>Cali · Valle del Cauca · Colombia</strong>
+          </div>
+          <div class="contact-item">
+            <span>Teléfono</span>
+            <a href="tel:+573163659004">+57 316 365 9004</a>
+          </div>
+          <div class="contact-item">
+            <span>Correo electrónico</span>
+            <a href="mailto:gerentephcali@gmail.com">gerentephcali@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span>LinkedIn</span>
+            <a href="https://www.linkedin.com/in/eduardo-palacio-yanguas" target="_blank" rel="noopener noreferrer">/eduardo-palacio-yanguas</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>© Eduardo Palacio Yanguas. Todos los derechos reservados. Executive · Governance · Strategy · Property Management</p>
+    <span>© Eduardo Palacio Yanguas. Todos los derechos reservados.</span>
+    <span>Executive · Governance · Strategy · Property Management</span>
   </footer>
+
+  <script>
+    // Indicador sutil de progreso de lectura
+    const bar = document.getElementById('scrollBar');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      bar.style.width = pct + '%';
+    }, { passive: true });
+
+    // Aparición suave de secciones al hacer scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
 </body>
 </html>
-Cómo obtener el código fuente exacto del repositorio
-Si necesitas el index.html, CSS y scripts tal como están subidos (sin reconstrucción):
-
-Abre la URL en el navegador y presiona Ctrl+U / Cmd+Option+U (o descarga el ZIP desde el repositorio eduardopalacioyanguas/pagina-personal en GitHub).
-
-Si lo pegas aquí, puedo refactorizar el CSS exacto para un fondo blanco editorial de alto contraste sin perder animaciones ni enlaces.
